@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <title>바람상점 | 일상에 작은 바람</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="바람상점 홈">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <h1>바람상점</h1>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#products">상품</a>
+        <a href="#story">우리 이야기</a>
+      </nav>
+      <a class="cart-link" href="#products">장바구니 <span id="cart-count">0</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="story">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE BREEZE FOR EVERYDAY</p>
+          <h2>평범한 하루에<br>기분 좋은 <em>바람</em>을</h2>
+          <p class="hero-description">매일 곁에 두고 싶은 작은 물건을 소개합니다.<br>바람상점에서 오늘의 취향을 만나 보세요.</p>
+          <a class="primary-link" href="#products">구경하러 가기 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="wind wind-one"></div>
+          <div class="wind wind-two"></div>
+          <div class="hero-note">slow<br>days<br><span>✳</span></div>
+          <span class="hero-caption">작은 취향이 모이는 곳</span>
+        </div>
+        <span class="hero-index">01 — 03</span>
+      </section>
+
+      <section class="products-section" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE GOOD THINGS</p>
+            <h2>오늘의 작은 발견</h2>
+          </div>
+          <p>일상에 오래 머물 세 가지</p>
+        </div>
+        <div class="product-grid" id="product-list" aria-live="polite">
+          <p class="loading-message">상품을 불러오는 중입니다...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="./">바람상점 <span>✳</span></a>
+      <p>당신의 하루에 산뜻한 바람을.</p>
+      <small>© 2026 BAR람 STORE. ALL RIGHTS RESERVED.</small>
+    </footer>
+  </body>
+</html>
