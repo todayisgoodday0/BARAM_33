@@ -274,10 +274,13 @@ a {
   font-size: 12px;
 }
 
-.product-grid {
+.product {
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  list-style: none;
 }
 
 .product-card {
@@ -364,13 +367,15 @@ a {
   color: #fff;
 }
 
-.loading-message,
-.error-message {
-  grid-column: 1 / -1;
+.status-message {
   margin: 0;
   padding: 35px 0;
   color: var(--muted);
   font-size: 13px;
+}
+
+.status-message:empty {
+  display: none;
 }
 
 .error-message {
@@ -476,7 +481,7 @@ a {
     text-align: right;
   }
 
-  .product-grid {
+  .product {
     grid-template-columns: 1fr;
     gap: 25px;
   }

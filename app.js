@@ -1,5 +1,6 @@
-const productList = document.querySelector("#product-list");
+const productList = document.querySelector("#products");
 const cartCount = document.querySelector("#cart-count");
+const message = document.querySelector("#message");
 const productImages = {
   P01: "./images/mug_photo.png",
   P02: "./images/pouch_photo.png",
@@ -7,7 +8,7 @@ const productImages = {
 };
 
 function createProductCard(product, index) {
-  const card = document.createElement("article");
+  const card = document.createElement("li");
   card.className = "product-card";
 
   const artwork = document.createElement("div");
@@ -40,7 +41,7 @@ function createProductCard(product, index) {
   const addButton = document.createElement("button");
   addButton.className = "add-button";
   addButton.type = "button";
-  addButton.textContent = "장바구니 담기";
+  addButton.textContent = `${product.name} 담기`;
   addButton.setAttribute("aria-label", `${product.name} 장바구니 담기`);
   addButton.addEventListener("click", () => {
     const currentCount = Number(cartCount.textContent);
@@ -61,18 +62,37 @@ async function loadProducts() {
 
     const products = await response.json();
     if (!Array.isArray(products)) {
-      throw new Error("상품 목록 형식이 올바르지 않습니다.");
+      productList.replaceChildren();
+      message.className = "status-message error-message";
+      message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+      return;
+    }
+
+    const validProducts = products.filter(
+      (product) =>
+        product !== null &&
+        typeof product === "object" &&
+        Number.isInteger(product.price) &&
+        product.price >= 0,
+    );
+
+    if (validProducts.length === 0) {
+      productList.replaceChildren();
+      message.className = "status-message";
+      message.textContent = "등록된 상품이 없습니다.";
+      return;
     }
 
     productList.replaceChildren(
-      ...products.map((product, index) => createProductCard(product, index)),
+      ...validProducts.map((product, index) => createProductCard(product, index)),
     );
+    message.className = "status-message";
+    message.textContent = "";
   } catch (error) {
-    const message = document.createElement("p");
-    message.className = "error-message";
+    productList.replaceChildren();
+    message.className = "status-message error-message";
     message.textContent =
       error instanceof Error ? error.message : "상품 목록을 불러오지 못했습니다.";
-    productList.replaceChildren(message);
     console.error("상품 목록을 표시하는 중 오류가 발생했습니다.", error);
   }
 }
