@@ -1,6 +1,10 @@
+import { filterProducts } from "./search.js";
+
 const productList = document.querySelector("#products");
 const cartCount = document.querySelector("#cart-count");
 const message = document.querySelector("#message");
+const searchInput = document.querySelector("#search");
+const resetButton = document.querySelector("#reset");
 const productImages = {
   P01: "./images/mug_photo.png",
   P02: "./images/pouch_photo.png",
@@ -53,6 +57,12 @@ function createProductCard(product, index) {
   return card;
 }
 
+function renderProducts(products) {
+  productList.replaceChildren(
+    ...products.map((product, index) => createProductCard(product, index)),
+  );
+}
+
 async function loadProducts() {
   try {
     const response = await fetch("./products.json");
@@ -68,7 +78,7 @@ async function loadProducts() {
       return;
     }
 
-    const validProducts = products.filter(
+    const originalProducts = products.filter(
       (product) =>
         product !== null &&
         typeof product === "object" &&
@@ -76,18 +86,45 @@ async function loadProducts() {
         product.price >= 0,
     );
 
-    if (validProducts.length === 0) {
+    searchInput.addEventListener("input", () => {
+      const filteredProducts = filterProducts(originalProducts, searchInput.value);
+
+      if (filteredProducts.length === 0) {
+        productList.replaceChildren();
+        message.className = "status-message";
+        message.textContent =
+          "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
+        return;
+      }
+
+      renderProducts(filteredProducts);
+      message.className = "status-message";
+      message.textContent = "";
+    });
+
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      message.className = "status-message";
+      message.textContent = "";
+
+      if (originalProducts.length === 0) {
+        productList.replaceChildren();
+        message.textContent = "등록된 상품이 없습니다.";
+        return;
+      }
+
+      renderProducts(originalProducts);
+    });
+
+    if (originalProducts.length === 0) {
       productList.replaceChildren();
       message.className = "status-message";
       message.textContent = "등록된 상품이 없습니다.";
-      return;
+    } else {
+      renderProducts(originalProducts);
+      message.className = "status-message";
+      message.textContent = "";
     }
-
-    productList.replaceChildren(
-      ...validProducts.map((product, index) => createProductCard(product, index)),
-    );
-    message.className = "status-message";
-    message.textContent = "";
   } catch (error) {
     productList.replaceChildren();
     message.className = "status-message error-message";
