@@ -1,5 +1,6 @@
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const cartCount = document.querySelector("#cart-count");
@@ -144,6 +145,8 @@ async function loadProducts() {
         Number.isInteger(product.price) &&
         product.price >= 0,
     );
+    const restoredCart = loadCart(localStorage, originalProducts);
+    state.cart = restoredCart.cart;
 
     function update(change) {
       try {
@@ -158,6 +161,7 @@ async function loadProducts() {
         return;
       }
 
+      saveCart(localStorage, state.cart);
       message.className = "status-message";
       message.textContent = "";
       renderCart(originalProducts, update);
@@ -206,6 +210,11 @@ async function loadProducts() {
       renderProducts(originalProducts, addToCart);
       message.className = "status-message";
       message.textContent = "";
+    }
+
+    if (restoredCart.warning) {
+      message.className = "status-message";
+      message.textContent = restoredCart.warning;
     }
   } catch (error) {
     productList.replaceChildren();
