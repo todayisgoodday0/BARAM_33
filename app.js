@@ -7,6 +7,7 @@ const cartCount = document.querySelector("#cart-count");
 const cartList = document.querySelector("#cart");
 const summary = document.querySelector("#summary");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const state = { cart: [] };
@@ -66,6 +67,7 @@ function renderProducts(products, onAdd) {
       createProductCard(product, index, () => onAdd(product.id)),
     ),
   );
+  count.textContent = `상품 ${products.length}개`;
 }
 
 function renderCart(products, update) {
@@ -133,6 +135,7 @@ async function loadProducts() {
     const products = await response.json();
     if (!Array.isArray(products)) {
       productList.replaceChildren();
+      count.textContent = "상품 0개";
       message.className = "status-message error-message";
       message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
       return;
@@ -175,6 +178,7 @@ async function loadProducts() {
 
       if (filteredProducts.length === 0) {
         productList.replaceChildren();
+        count.textContent = "상품 0개";
         message.className = "status-message";
         message.textContent =
           "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
@@ -193,6 +197,7 @@ async function loadProducts() {
 
       if (originalProducts.length === 0) {
         productList.replaceChildren();
+        count.textContent = "상품 0개";
         message.textContent = "등록된 상품이 없습니다.";
         return;
       }
@@ -204,6 +209,7 @@ async function loadProducts() {
 
     if (originalProducts.length === 0) {
       productList.replaceChildren();
+      count.textContent = "상품 0개";
       message.className = "status-message";
       message.textContent = "등록된 상품이 없습니다.";
     } else {
@@ -218,6 +224,7 @@ async function loadProducts() {
     }
   } catch (error) {
     productList.replaceChildren();
+    count.textContent = "상품 0개";
     message.className = "status-message error-message";
     message.textContent =
       error instanceof Error ? error.message : "상품 목록을 불러오지 못했습니다.";
